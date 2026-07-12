@@ -1,17 +1,245 @@
-# excelerate
+<div align="center">
 
-Excelerate's mobile app for discovering, applying to, and completing experiential learning programs.
+# ⚡ Excelerate Mobile Application
 
-## Getting Started
+**Flutter mobile app for the Excelerate experiential learning platform — SLU 0607 MAD Team 4**
 
-This project is a starting point for a Flutter application.
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart)](https://dart.dev)
+[![Status](https://img.shields.io/badge/Status-In%20Development-orange)]()
+[![Team](https://img.shields.io/badge/Team-SLU%200607%20MAD%20Team%204-blue)]()
 
-A few resources to get you started if this is your first Flutter project:
+Internships · Masterclasses · Global Competitions · Workshops · Seminars  
+**Now built for the phone, not a desktop browser tab.**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+[🌐 Visit Excelerate](https://4excelerate.org)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+</div>
+
+---
+
+## 🌍 Vision
+
+Excelerate serves learners, but the majority of them reach the
+internet primarily through a smartphone, not a laptop. This app exists to close that
+gap: it brings the full Excelerate experience — discovering opportunities, applying,
+completing team-based program work, and staying on top of deadlines — natively onto
+iOS and Android, with the two things a web tab can't give you: push notifications and
+offline access.
+
+---
+
+## 🎯 Objectives
+
+- 📱 Give learners a mobile-first way to discover, apply to, and complete Excelerate
+  opportunities (internships, workshops, competitions, courses) from anywhere.
+- 🚀 Replace the slow, unoptimized mobile-browser experience with a native, purpose-built
+  interface.
+- 🔔 Close the communication gap with real push notifications for deadlines, application
+  updates, and announcements.
+- 📥 Support offline access to cached schedules, saved resources, and downloaded
+  materials.
+- 🛠️ Give admins a lightweight mobile console to publish opportunities, review
+  applications, monitor intern progress, and broadcast announcements without needing a
+  desktop.
+- 📈 Increase learner engagement and retention by making regular check-ins effortless.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Framework | Flutter (iOS + Android from a single codebase) |
+| Language | Dart |
+
+---
+
+## 📁 Project Structure
+
+```text
+excelerate_app/
+├── lib/
+│   ├── main.dart              # App entry point
+│   ├── app.dart               # MaterialApp, theme, root config
+│   ├── routes.dart            # Named route table for every screen
+│   ├── screens/               # One file per screen (see Navigation flow below)
+│   │   ├── splash_screen.dart
+│   │   ├── login_screen.dart
+│   │   ├── signup_screen.dart
+│   │   ├── forgot_password_screen.dart
+│   │   ├── home_screen.dart
+│   │   ├── opportunity_listing_screen.dart
+│   │   ├── opportunity_details_screen.dart
+│   │   ├── application_screen.dart
+│   │   ├── my_applications_screen.dart
+│   │   ├── program_workspace_screen.dart
+│   │   ├── team_chat_screen.dart
+│   │   ├── calendar_screen.dart
+│   │   ├── badges_screen.dart
+│   │   ├── feedback_screen.dart
+│   │   ├── notifications_screen.dart
+│   │   └── profile_screen.dart
+│   ├── widgets/               # Shared widgets (e.g. bottom nav bar)
+│   │   └── bottom_nav_bar.dart
+│   ├── models/                # Data models: AppUser, Opportunity, Application
+│   │   ├── user.dart
+│   │   ├── opportunity.dart
+│   │   └── application.dart
+│   ├── services/              # API calls, Firebase, authentication logic
+│   └── utils/                 # Helper functions, constants, formatters
+├── test/
+│   └── widget_test.dart       # Smoke test
+├── android/
+├── ios/
+├── web/
+├── assets/
+│   └── images/
+├── pubspec.yaml
+└── analysis_options.yaml
+```
+
+> **Note on platform folders:** `android/`, `ios/`, and `web/` are committed as
+> lightweight placeholders so the repository stays focused on the Dart source. Run
+> `flutter create .` from the project root (with the Flutter SDK installed) to
+> generate the full native platform projects around the existing `lib/` code.
+
+---
+
+## 🗺️ Navigation Flow
+
+The app is organized around a persistent bottom navigation bar with four tabs —
+**Home, Explore, Schedule, Profile** — plus a linear auth flow before it, and a few
+screens reached by drilling into content rather than the tab bar.
+
+```text
+Splash
+  ├─→ Login ──→ Forgot Password
+  └─→ Sign Up
+        ↓
+   [ Home ]─────────────────────────────────────────────────┐
+     │  (bottom nav: Home · Explore · Schedule · Profile)   │
+     │                                                      │
+     ├─ Home ── Notifications                               │
+     │                                                      │
+     ├─ Explore (Opportunity Listing)                       │
+     │     └─→ Opportunity Details ("Know more")            │
+     │            └─→ Apply / Application                   │
+     │                   └─→ My Applications                │
+     │                          └─→ Program Workspace       │
+     │                                 ├─→ Team & Chat      │
+     │                                 └─→ Feedback / Survey│
+     │                                                      │
+     ├─ Schedule (Calendar)                                 │
+     │                                                      │
+     └─ Profile                                             │
+           ├─→ Badges & Certificates                        │
+           └─→ Settings / Account                           │
+```
+
+**Screen list** (see `lib/routes.dart` for the corresponding named routes):
+
+| # | Screen | Purpose |
+|---|--------|---------|
+| 1 | Splash / Onboarding | Logo, tagline, entry into Sign up or Log in |
+| 2 | Login | Email/password sign-in, link to Forgot Password and Sign Up |
+| 3 | Forgot Password | Email-based password reset |
+| 4 | Sign Up | Account creation |
+| 5 | Home Dashboard | Upcoming items and recent announcements |
+| 6 | Opportunity Listing | Search and filter internships, workshops, competitions, courses |
+| 7 | Opportunity Details | Full description, tags, Apply now |
+| 8 | Apply / Application | Resume upload, motivation statement, submit |
+| 9 | My Applications | Status tracker (applied / in review / accepted / completed) |
+| 10 | Program Workspace | Weekly tasks and deliverable uploads |
+| 11 | Team & Chat | Teammates list and in-app messaging |
+| 12 | Calendar / Schedule | Meeting times and deadlines |
+| 13 | Badges & Certificates | Earned badges, share action, certificates |
+| 14 | Feedback / Survey | Rating and comments after a program or session |
+| 15 | Notifications | Announcements and alerts feed |
+| 16 | Profile | Account menu, settings entry point |
+
+---
+
+## 🚀 Getting Started
+
+```bash
+# 1. Install the Flutter SDK: https://docs.flutter.dev/get-started/install
+# 2. Clone this repo, then:
+flutter create .        # generates the native android/, ios/, web/ folders
+flutter pub get
+flutter run
+```
+
+---
+
+## 👤 Author
+
+**Fuad Haruna** — Mobile App Engineering Intern, Excelerate  
+alhajifuad074@gmail.com · [GitHub](https://github.com/alhajifuad)
+
+---
+
+## 👥 Collaborators / Team Members
+
+| Name | Role | GitHub |
+|------|------|--------|
+| Fuad Haruna | Mobile App Engineering Intern | [@alhajifuad](https://github.com/alhajifuad) |
+| Michaela Browers | Mobile App Engineering Intern | [@twooceans64](https://github.com/TwoOceans64) |
+| Samantha Emmanuel | Mobile App Engineering Intern | |
+| Daniyal Sohail | Mobile App Engineering Intern | [@danso-123](https://github.com/danso-123) |
+| Nanda Angelika | Mobile App Engineering Intern | |
+| Silah Tarbai | Mobile App Engineering Intern | |
+
+---
+
+## 🤝 Contributing
+
+This project is developed collaboratively as part of the Excelerate Mobile App Engineering internship.
+
+### Branching strategy
+
+- `main` — stable, production-ready code only
+- `dev` — active development branch; all features merge here first
+- `feature/screen-name` — one branch per screen or feature (e.g. `feature/login-screen`, `feature/home-dashboard`)
+
+### Workflow
+
+1. Clone the repository
+```bash
+   git clone https://github.com/alhajifuad/excelerate_app.git
+```
+2. Create your feature branch from `dev`
+```bash
+   git checkout dev
+   git checkout -b feature/your-screen-name
+```
+3. Make your changes and commit with a clear message
+```bash
+   git add .
+   git commit -m "feat: implement login screen UI"
+```
+4. Push your branch
+```bash
+   git push origin feature/your-screen-name
+```
+5. Open a Pull Request into `dev` — do not push directly to `main`
+
+### Commit message format
+
+Use this format to keep the commit history clean and readable:
+
+- `feat:` — new screen or feature
+- `fix:` — bug fix
+- `style:` — UI or formatting changes
+- `refactor:` — code restructure without changing behavior
+- `docs:` — README or documentation updates
+
+**Example:** `feat: add opportunity listing screen with search and filter`
+
+---
+
+## 📌 Status
+
+> 🟡 **In Development** — Initial project scaffold complete: folder structure, routing,
+> data models, and placeholder screens for every screen in the product wireframes.
+> Screens will be implemented one at a time against the approved low-fidelity designs.
