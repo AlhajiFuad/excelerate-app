@@ -187,7 +187,7 @@ alhajifuad074@gmail.com · [GitHub](https://github.com/alhajifuad)
 | Michaela Browers | Mobile App Engineering Intern | [@twooceans64](https://github.com/TwoOceans64) |
 | Samantha Emmanuel | Mobile App Engineering Intern | |
 | Daniyal Sohail | Mobile App Engineering Intern | [@danso-123](https://github.com/danso-123) |
-| Nanda Angelika | Mobile App Engineering Intern | |
+| Nanda Angelika | Mobile App Engineering Intern | |[@NandaAngelika(https://github.com/NandaAngelika) |
 | Silah Tarbai | Mobile App Engineering Intern | |
 
 ---
