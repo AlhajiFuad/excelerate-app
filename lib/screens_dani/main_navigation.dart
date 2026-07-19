@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+
+import 'home.dart';
+import 'available_internships_screen.dart';
+// import '../profile/profile_screen.dart';
+// import '../settings/settings_screen.dart';
+import '../widgets/app_bottom_nav_bar.dart';
+import 'feedback_Screen.dart';
+import 'profile_screen.dart';
+
+class MainNavigation extends StatefulWidget {
+  const MainNavigation({super.key});
+
+  @override
+  State<MainNavigation> createState() => _MainNavigationState();
+}
+
+class _MainNavigationState extends State<MainNavigation> {
+  AppNavTab _selectedTab = AppNavTab.home;
+
+  Widget _getPage() {
+    switch (_selectedTab) {
+      case AppNavTab.home:
+        return HomeScreen(
+          onExploreInternshipsTap: () {
+            setState(() {
+              _selectedTab = AppNavTab.internships;
+            });
+          },
+        );
+
+      case AppNavTab.internships:
+        return const AvailableInternshipsScreen();
+
+      case AppNavTab.feedback:
+        return const FeedbackScreen(); // or Placeholder()
+
+      case AppNavTab.profile:
+        return const ProfileScreen();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _getPage(),
+
+      bottomNavigationBar: AppBottomNavBar(
+        selected: _selectedTab,
+        onTabSelected: (tab) {
+          setState(() {
+            _selectedTab = tab;
+          });
+        },
+      ),
+    );
+  }
+}
