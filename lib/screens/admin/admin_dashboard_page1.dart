@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'admin_home_screen.dart';
-import 'internship_list_screen.dart';
-import 'learner_list_screen.dart';
+import 'package:excelerate/screens/admin/internship_list_screen.dart';
+import 'package:excelerate/screens/admin/learner_list_screen.dart';
 
 class AdminDashboardPage1 extends StatelessWidget {
   const AdminDashboardPage1({super.key});

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../data/dummy_internships.dart';
-import '../theme/app_colors.dart';
-import '../widgets/admin_page_header.dart';
-import '../widgets/internship_card.dart';
+import '../../data/dummy_internships.dart';
+import '/theme/app_colors.dart';
+import '../../widgets/admin_page_header.dart';
+import '../../widgets/internship_card.dart';
 import 'internship_details_screen.dart';
 
 
@@ -18,9 +18,6 @@ class AvailableInternshipsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Scaffold(
-
-      backgroundColor: AppColors.background,
-
 
       body: SafeArea(
 
@@ -105,6 +102,9 @@ class AvailableInternshipsScreen extends StatelessWidget {
         ),
 
       ),
+
+
+      backgroundColor: AppColors.background,
 
     );
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../models/internship_model.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
-import '../widgets/picture_placeholder.dart';
+import '../../models/internship_model.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_text_styles.dart';
+import '../../widgets/picture_placeholder.dart';
 
 class InternshipDetailsScreen extends StatelessWidget {
   final Internship internship;

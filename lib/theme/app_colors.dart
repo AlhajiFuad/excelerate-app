@@ -47,5 +47,11 @@ class AppColors {
   // Shadows
   static Color shadowColor = const Color(0xFF1B1F2A).withValues(alpha: 0.06);
   static Color primaryShadow = const Color(0xFFE8562B).withValues(alpha: 0.25);
+
+  // AppColors for Samantha's screens. #Alhaji.
+  static const Color navyBlue = Color(0xFF0D1B3E);
+  static const Color excelOrange = Color(0xFFF7941D);
+  static const Color ratePink = Color(0xFFEC1E79);
+  static const Color skyBlue = Color(0xFF2196F3);
 }
 

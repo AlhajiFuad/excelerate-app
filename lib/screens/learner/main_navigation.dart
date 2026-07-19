@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'home.dart';
+import 'package:excelerate/screens/learner/home.dart';
 import 'available_internships_screen.dart';
 // import '../profile/profile_screen.dart';
 // import '../settings/settings_screen.dart';
-import '../widgets/app_bottom_nav_bar.dart';
-import 'feedback_Screen.dart';
+import '../../widgets/app_bottom_nav_bar.dart';
+import 'package:excelerate/screens/learner/feedback_screen.dart';
 import 'profile_screen.dart';
 
 class MainNavigation extends StatefulWidget {

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import '../data/dummy_internships.dart'; // <-- NEW: adjust path if you keep dummyInternships elsewhere
-import '../models/announcement.dart'; // <-- NEW
-import '../models/impact_stat.dart';
-import '../models/quick_link.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
-import '../theme/app_theme.dart';
-import '../widgets/admin_page_header.dart';
-import '../widgets/announcement_card.dart'; // <-- NEW
-import '../widgets/internship_timing_card.dart'; // <-- NEW
-import '../widgets/picture_placeholder.dart';
-import '../widgets/quick_link_card.dart';
-import '../widgets/stat_card.dart';
+import '/data/dummy_internships.dart'; // <-- NEW: adjust path if you keep dummyInternships elsewhere
+import '/models/announcement.dart'; // <-- NEW
+import '/models/impact_stat.dart';
+import '/models/quick_link.dart';
+import '/theme/app_colors.dart';
+import '/theme/app_text_styles.dart';
+import '/theme/app_theme.dart';
+import '/widgets/admin_page_header.dart';
+import '/widgets/announcement_card.dart'; // <-- NEW
+import '/widgets/internship_timing_card.dart'; // <-- NEW
+import '/widgets/picture_placeholder.dart';
+import '/widgets/quick_link_card.dart';
+import '/widgets/stat_card.dart';
 
 /// Learner Home screen — UI only.
 class HomeScreen extends StatelessWidget {

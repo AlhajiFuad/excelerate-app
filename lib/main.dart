@@ -1,6 +1,4 @@
-import 'package:excelerate/screens/login.dart';
 import 'package:flutter/material.dart';
-import 'package:excelerate/screens/admin_home_screen.dart';
 import 'screens/role_selection_screen.dart';
 
 void main() {
@@ -20,7 +18,7 @@ class MyApp extends StatelessWidget {
 
 
 
-// this is my main.dart code i have added it below as commnets .................................................................
+// this is my main.dart code i have added it below as commnets ...........................
 
 // import 'package:Excelerate/screens/signup_screen.dart';
 // import 'package:flutter/material.dart';

@@ -1,5 +1,7 @@
+// import 'package:excelerate/screens/learner/home.dart';
+import 'package:excelerate/screens/learner/main_navigation.dart';
 import 'package:flutter/material.dart';
-import 'admin_home_screen.dart';
+import 'admin/admin_home_screen.dart';
 import 'sign_up.dart';
 import 'admin_login.dart';
 
@@ -39,7 +41,7 @@ class _LoginState extends State<Login> {
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const AdminHomeScreen()),
+      MaterialPageRoute(builder: (context) => const MainNavigation()),
     );
   }
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'admin_home_screen.dart';
+import 'package:excelerate/screens/admin/admin_home_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AdminLogin extends StatefulWidget {
