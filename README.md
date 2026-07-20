@@ -160,6 +160,52 @@ Splash
 
 ---
 
+## 📸 Screenshots
+
+> Screenshots below show the current low-fidelity wireframe designs. These will be replaced with real app screenshots as screens are implemented.
+
+### 🎓 Learner Screens
+
+<div align="center">
+
+| Main | Sign Up | Login |
+|------|---------|-------|
+| <img src="assets/screenshots/main.png" width="200"/> | <img src="assets/screenshots/sign_up.png" width="200"/> | <img src="assets/screenshots/login.png" width="200"/> |
+
+| Home | Program | Program Details |
+|------|---------|-----------------|
+| <img src="assets/screenshots/learner_dashboard.png" width="200"/> | <img src="assets/screenshots/program.png" width="200"/> | <img src="assets/screenshots/program_details.png" width="200"/> |
+
+</div>
+
+### ⚙️ Admin Screens
+
+<div align="center">
+
+| Login | Admin Dashboard | Program Management |
+|-------|-----------------|--------------------|
+| <img src="assets/screenshots/admin_login.png" width="200"/> | <img src="assets/screenshots/admin_dashboard.png" width="200"/> | <img src="assets/screenshots/admin_programs.png" width="200"/> |
+
+| Intern Roster | Admin Profile |
+|---------------|---------------|
+| <img src="assets/screenshots/admin_learners.png" width="200"/> | <img src="assets/screenshots/admin_profile.png" width="200"/> |
+
+</div>
+
+---
+
+## 🎬 Demo
+
+> A short walkthrough of the Excelerate Mobile App in action.
+
+<div align="center">
+
+<video src="assets/demo/demo.mov" controls width="600"></video>
+
+</div>
+
+---
+
 ## 🚀 Getting Started
 
 ```bash
@@ -206,7 +252,7 @@ This project is developed collaboratively as part of the Excelerate Mobile App E
 
 1. Clone the repository
 ```bash
-   git clone https://github.com/alhajifuad/excelerate_app.git
+   git clone https://github.com/alhajifuad/excelerate-app.git
 ```
 2. Create your feature branch from `dev`
 ```bash
