@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'admin_home_screen.dart';
 import 'package:excelerate/screens/admin/internship_list_screen.dart';
 import 'package:excelerate/screens/admin/learner_list_screen.dart';
+import 'package:excelerate/services/auth_service.dart';
+import 'package:excelerate/screens/role_selection_screen.dart';
 
 class AdminDashboardPage1 extends StatelessWidget {
   const AdminDashboardPage1({super.key});
@@ -40,6 +42,42 @@ class AdminDashboardPage1 extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void _logout(BuildContext context) async {
+    // Show confirmation dialog first
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Log Out'),
+        content: const Text('Are you sure you want to log out?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Log Out'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm == true) {
+      await AuthService().signOut();
+      if (context.mounted) {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => const RoleSelectionScreen()),
+              (route) => false,
+        );
+      }
+    }
   }
 
   @override
@@ -110,6 +148,17 @@ class AdminDashboardPage1 extends StatelessWidget {
                 minimumSize: const Size(double.infinity, 48),
               ),
               child: const Text('Change Password'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: () => _logout(context),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(double.infinity, 48),
+              ),
+              icon: const Icon(Icons.logout),
+              label: const Text('Log Out'),
             ),
           ],
         ),

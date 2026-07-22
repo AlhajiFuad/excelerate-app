@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:excelerate/services/auth_service.dart';
+import 'firebase_options.dart';
 import 'screens/role_selection_screen.dart';
+import 'screens/learner/main_navigation.dart';
+import 'screens/admin/admin_home_screen.dart';
 
-void main() {
-  runApp(MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -11,44 +21,74 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(body: SafeArea(child: RoleSelectionScreen())),
+      debugShowCheckedModeBanner: false,
+      title: 'Excelerate',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFF7941D),
+        ),
+        useMaterial3: true,
+      ),
+      home: const AuthWrapper(),
     );
   }
 }
 
+class AuthWrapper extends StatelessWidget {
+  const AuthWrapper({super.key});
 
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<User?>(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snapshot) {
 
-// this is my main.dart code i have added it below as commnets ...........................
+        // Still loading
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(
+                color: Color(0xFFF7941D),
+              ),
+            ),
+          );
+        }
 
-// import 'package:Excelerate/screens/signup_screen.dart';
-// import 'package:flutter/material.dart';
-// import 'screens/login_screen.dart';
-// import 'screens/home.dart';
-// import 'theme/app_theme.dart';
-// // import 'screens/internship_list_admin_screen.dart';
+        // Not logged in — go to role selection
+        if (!snapshot.hasData || snapshot.data == null) {
+          return const RoleSelectionScreen();
+        }
 
-// void main() {
-//   runApp(const AuthUIApp());
-// }
+        // Logged in — check role and route accordingly
+        return FutureBuilder<String?>(
+          future: AuthService().getUserRole(),
+          builder: (context, roleSnapshot) {
 
-// /// Root widget for the Login/Signup UI demo.
-// ///
-// /// This app wires up Material 3 theming and starts on [LoginScreen].
-// /// It is UI-only: no backend, network, or persistence is included.
-// class AuthUIApp extends StatelessWidget {
-//   const AuthUIApp({super.key});
+            // Still checking role
+            if (roleSnapshot.connectionState == ConnectionState.waiting) {
+              return const Scaffold(
+                body: Center(
+                  child: CircularProgressIndicator(
+                    color: Color(0xFFF7941D),
+                  ),
+                ),
+              );
+            }
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return MaterialApp(
-//       title: 'Excelerate',
-//       debugShowCheckedModeBanner: false,
-//       theme: AppTheme.lightTheme,
-//       home: const LoginScreen(),
-//       // home: const HomeScreen(),
-//       // home: const InternshipListAdminScreen(),
-//       // home: const SignupScreen(),
-//     );
-//   }
-// }
+            final role = roleSnapshot.data;
 
+            if (role == 'admin') {
+              return const AdminHomeScreen();
+            } else if (role == 'learner') {
+              return const MainNavigation();
+            } else {
+              // Unknown role — sign out and go to role selection
+              AuthService().signOut();
+              return const RoleSelectionScreen();
+            }
+          },
+        );
+      },
+    );
+  }
+}
