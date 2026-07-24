@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'admin_home_screen.dart';
 import 'internship_list_screen.dart';
 import 'learner_list_screen.dart';
+import 'role_selection_screen.dart';
 
 class AdminDashboardPage1 extends StatelessWidget {
   const AdminDashboardPage1({super.key});
@@ -39,6 +40,38 @@ class AdminDashboardPage1 extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  void _confirmLogout(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Log Out'),
+          content: const Text('Are you sure you want to log out?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RoleSelectionScreen(),
+                  ),
+                  (route) => false,
+                );
+              },
+              child: const Text('Log Out'),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -110,6 +143,16 @@ class AdminDashboardPage1 extends StatelessWidget {
                 minimumSize: const Size(double.infinity, 48),
               ),
               child: const Text('Change Password'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => _confirmLogout(context),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(double.infinity, 48),
+              ),
+              child: const Text('Log Out'),
             ),
           ],
         ),

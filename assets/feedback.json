@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Ada Obi",
+    "email": "ada.obi@example.com",
+    "comments": "The Web Development Bootcamp was really helpful, especially the JavaScript sessions."
+  },
+  {
+    "id": 2,
+    "name": "Chinedu Okafor",
+    "email": "chinedu.okafor@example.com",
+    "comments": "Would love more practice exercises in the Data Science program."
+  },
+  {
+    "id": 3,
+    "name": "Fatima Bello",
+    "email": "fatima.bello@example.com",
+    "comments": "Great UI/UX course! The Figma walkthroughs were very clear."
+  }
+]

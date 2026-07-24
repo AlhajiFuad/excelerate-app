@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'admin_dashboard_page1.dart';
 import 'internship_list_screen.dart';
 import 'learner_list_screen.dart';
+import 'program_list_screen.dart';
+import 'admin_feedback_list_screen.dart';
 
 const Color navyBlue = Color(0xFF0D1B3E);
 const Color excelOrange = Color(0xFFF7941D);
@@ -355,6 +357,40 @@ class AdminHomeScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               child: const Text('Give Advice to Learners'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ProgramListScreen(),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: adminPurple,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: const Text('View Programs'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AdminFeedbackListScreen(),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: ratePink,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: const Text('View Feedback'),
             ),
           ],
         ),
