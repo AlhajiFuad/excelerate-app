@@ -1,3 +1,4 @@
+
 class Internship {
   final String title;
   final String role;
@@ -26,6 +27,21 @@ class Internship {
     required this.applicationDeadline,
     required this.startDate,
   });
+
+  factory Internship.fromJson(Map<String, dynamic> json) {
+    return Internship(
+      title: json['title'],
+      role: json['role'],
+      description: json['description'],
+      scholarship: json['scholarship'],
+      duration: json['duration'],
+      skills: List<String>.from(json['skills']),
+      supportedBy: json['supportedBy'],
+      rewards: json['rewards'],
+      applicationDeadline: DateTime.parse(json['applicationDeadline']),
+      startDate: DateTime.parse(json['startDate']),
+    );
+  }
 
   int get daysUntilDeadline =>
       applicationDeadline.difference(DateTime.now()).inDays;

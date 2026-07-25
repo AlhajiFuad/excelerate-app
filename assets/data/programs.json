@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Web Development Bootcamp",
+    "description": "Learn HTML, CSS, and JavaScript from scratch.",
+    "duration": "8 weeks"
+  },
+  {
+    "id": 2,
+    "title": "Data Science Foundations",
+    "description": "An introduction to Python, statistics, and data analysis.",
+    "duration": "6 weeks"
+  },
+  {
+    "id": 3,
+    "title": "UI/UX Design Essentials",
+    "description": "Learn design thinking and prototyping tools like Figma.",
+    "duration": "4 weeks"
+  }
+]

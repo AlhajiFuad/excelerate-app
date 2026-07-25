@@ -1,38 +1,34 @@
 import 'package:flutter/material.dart';
-import '/data/dummy_internships.dart'; // <-- NEW: adjust path if you keep dummyInternships elsewhere
-import '/models/announcement.dart'; // <-- NEW
+import '../../models/internship_model.dart';
+import '/services/internship_loader.dart';
+import '/models/announcement.dart';
 import '/models/impact_stat.dart';
 import '/models/quick_link.dart';
 import '/theme/app_colors.dart';
 import '/theme/app_text_styles.dart';
 import '/theme/app_theme.dart';
 import '/widgets/admin_page_header.dart';
-import '/widgets/announcement_card.dart'; // <-- NEW
-import '/widgets/internship_timing_card.dart'; // <-- NEW
+import '/widgets/announcement_card.dart';
+import '/widgets/internship_timing_card.dart';
 import '/widgets/picture_placeholder.dart';
 import '/widgets/quick_link_card.dart';
 import '/widgets/stat_card.dart';
 
 /// Learner Home screen — UI only.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({
-    super.key,
-    this.onExploreInternshipsTap,
-  });
+  const HomeScreen({super.key, this.onExploreInternshipsTap});
 
   final VoidCallback? onExploreInternshipsTap;
   void _handleQuickLinkTap(BuildContext context, String label) {
-  if (label == 'Explore internships section') {
-    onExploreInternshipsTap?.call();
-    return;
-  }
+    if (label == 'Explore internships section') {
+      onExploreInternshipsTap?.call();
+      return;
+    }
 
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text('$label — UI placeholder'),
-    ),
-  );
-}
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('$label — UI placeholder')));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,9 +44,7 @@ class HomeScreen extends StatelessWidget {
               subtitle: 'Home',
               onAvatarTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Profile — UI placeholder'),
-                  ),
+                  const SnackBar(content: Text('Profile — UI placeholder')),
                 );
               },
             ),
@@ -84,51 +78,55 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 32),
 
             // ============== NEW: Announcements ==============
-            Text(
-              'Announcements',
-              style: AppTextStyles.title,
-            ),
+            Text('Announcements', style: AppTextStyles.title),
             const SizedBox(height: 16),
             SizedBox(
               height: 130,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: dummyAnnouncements.length,
-                itemBuilder: (context, index) => AnnouncementCard(
-                  announcement: dummyAnnouncements[index],
-                ),
+                itemBuilder: (context, index) =>
+                    AnnouncementCard(announcement: dummyAnnouncements[index]),
               ),
             ),
-            // ============== END Announcements ==============
 
+            // ============== END Announcements ==============
             const SizedBox(height: 32),
 
             // ============== NEW: Upcoming Internship Timings ==============
-            Text(
-              'Upcoming internship timings',
-              style: AppTextStyles.title,
-            ),
+            Text('Upcoming internship timings', style: AppTextStyles.title),
             const SizedBox(height: 16),
             SizedBox(
               height: 165,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: dummyInternships.length,
-                itemBuilder: (context, index) {
-                  final internship = dummyInternships[index];
-                  return InternshipTimingCard(
-                    internship: internship,
-                    onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('${internship.title} — UI placeholder'),
-                      ),
-                    ),
+              child: FutureBuilder<List<Internship>>(
+                future: loadDummyInternships(),
+                builder: (context, snapshot) {
+                  if (!snapshot.hasData) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  final internships = snapshot.data!;
+                  return ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: internships.length,
+                    itemBuilder: (context, index) {
+                      final internship = internships[index];
+                      return InternshipTimingCard(
+                        internship: internship,
+                        onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              '${internship.title} — UI placeholder',
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   );
                 },
               ),
             ),
-            // ============== END Upcoming Internship Timings ==============
 
+            // ============== END Upcoming Internship Timings ==============
             const SizedBox(height: 32),
 
             // Quick Links
@@ -144,19 +142,12 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 18),
 
             // Impact Highlight
-            Text(
-              'Impact highlight',
-              style: AppTextStyles.title,
-            ),
+            Text('Impact highlight', style: AppTextStyles.title),
 
             const SizedBox(height: 16),
 
             for (final stat in dummyImpactStats) ...[
-              StatCard(
-                value: stat.value,
-                label: stat.label,
-                icon: stat.icon,
-              ),
+              StatCard(value: stat.value, label: stat.label, icon: stat.icon),
               const SizedBox(height: 14),
             ],
           ],
@@ -177,10 +168,7 @@ class _WelcomeHeroCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: AppColors.shadowColor,
@@ -211,10 +199,7 @@ class _WelcomeHeroCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          const PicturePlaceholder(
-            size: 60,
-            icon: Icons.auto_awesome_rounded,
-          ),
+          const PicturePlaceholder(size: 60, icon: Icons.auto_awesome_rounded),
         ],
       ),
     );
@@ -223,10 +208,7 @@ class _WelcomeHeroCard extends StatelessWidget {
 
 /// Small info tile
 class _InfoTileCard extends StatelessWidget {
-  const _InfoTileCard({
-    required this.title,
-    required this.icon,
-  });
+  const _InfoTileCard({required this.title, required this.icon});
 
   final String title;
   final IconData icon;
@@ -237,13 +219,8 @@ class _InfoTileCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(
-          AppTheme.radiusLarge,
-        ),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+        border: Border.all(color: AppColors.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: AppColors.shadowColor,
@@ -265,10 +242,7 @@ class _InfoTileCard extends StatelessWidget {
           const SizedBox(height: 18),
           Align(
             alignment: Alignment.centerRight,
-            child: PicturePlaceholder(
-              size: 44,
-              icon: icon,
-            ),
+            child: PicturePlaceholder(size: 44, icon: icon),
           ),
         ],
       ),

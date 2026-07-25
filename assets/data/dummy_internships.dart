@@ -1,4 +1,4 @@
-import '../models/internship_model.dart';
+import '../../lib/models/internship_model.dart';
 
 final List<Internship> dummyInternships = [
   Internship(
