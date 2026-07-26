@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:excelerate/screens/admin/admin_home_screen.dart';
+import 'package:excelerate/screens/admin/home.dart';
 import 'package:excelerate/services/auth_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -55,7 +55,7 @@ class _AdminLoginState extends State<AdminLogin> {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const AdminHomeScreen()),
+          MaterialPageRoute(builder: (context) => const Home()),
         );
       }
     } catch (e) {

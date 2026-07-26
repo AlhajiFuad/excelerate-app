@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:excelerate/services/auth_service.dart';
-import 'package:excelerate/screens/role_selection_screen.dart';
+import 'package:excelerate/screens/role_selection.dart';
 
 const Color excelOrange = Color(0xFFF7941D);
 const Color ratePink = Color(0xFFEC1E79);
@@ -73,7 +73,7 @@ class ProfileScreen extends StatelessWidget {
       if (context.mounted) {
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => const RoleSelectionScreen()),
+          MaterialPageRoute(builder: (context) => const RoleSelection()),
               (route) => false,
         );
       }

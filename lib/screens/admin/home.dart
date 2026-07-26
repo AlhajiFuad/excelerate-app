@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-
-import 'admin_dashboard_page1.dart';
-import 'internship_list_screen.dart';
-import 'learner_list_screen.dart';
+import 'profile.dart';
+import 'internship_list.dart';
+import 'learner_list.dart';
+import 'program_list.dart';
+import 'feedback_list.dart';
 
 const Color navyBlue = Color(0xFF0D1B3E);
 const Color excelOrange = Color(0xFFF7941D);
@@ -10,8 +11,8 @@ const Color ratePink = Color(0xFFEC1E79);
 const Color skyBlue = Color(0xFF2196F3);
 const Color adminPurple = Color(0xFF6A3DB8);
 
-class AdminHomeScreen extends StatelessWidget {
-  const AdminHomeScreen({super.key});
+class Home extends StatelessWidget {
+  const Home({super.key});
 
   Widget _statCard(String label, String value, List<Color> gradient) {
     return Expanded(
@@ -312,7 +313,7 @@ class AdminHomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const AdminDashboardPage1(),
+                    builder: (context) => const Profile(),
                   ),
                 );
               },
@@ -329,7 +330,7 @@ class AdminHomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const InternshipListScreen(),
+                    builder: (context) => const InternshipList(),
                   ),
                 );
               },
@@ -346,7 +347,7 @@ class AdminHomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const LearnerListScreen(),
+                    builder: (context) => const LearnerList(),
                   ),
                 );
               },
@@ -356,6 +357,40 @@ class AdminHomeScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               child: const Text('Give Advice to Learners'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ProgramList(),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: adminPurple,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: const Text('View Programs'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const FeedbackList(),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: ratePink,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: const Text('View Feedback'),
             ),
           ],
         ),
@@ -368,21 +403,21 @@ class AdminHomeScreen extends StatelessWidget {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const InternshipListScreen(),
+                builder: (context) => const InternshipList(),
               ),
             );
           } else if (index == 2) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const LearnerListScreen(),
+                builder: (context) => const LearnerList(),
               ),
             );
           } else if (index == 3) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const AdminDashboardPage1(),
+                builder: (context) => const Profile(),
               ),
             );
           }

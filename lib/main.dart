@@ -3,9 +3,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:excelerate/services/auth_service.dart';
 import 'firebase_options.dart';
-import 'screens/role_selection_screen.dart';
+import 'screens/role_selection.dart';
 import 'screens/learner/main_navigation.dart';
-import 'screens/admin/admin_home_screen.dart';
+import 'screens/admin/home.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,7 +56,7 @@ class AuthWrapper extends StatelessWidget {
 
         // Not logged in — go to role selection
         if (!snapshot.hasData || snapshot.data == null) {
-          return const RoleSelectionScreen();
+          return const RoleSelection();
         }
 
         // Logged in — check role and route accordingly
@@ -78,13 +78,13 @@ class AuthWrapper extends StatelessWidget {
             final role = roleSnapshot.data;
 
             if (role == 'admin') {
-              return const AdminHomeScreen();
+              return const Home();
             } else if (role == 'learner') {
               return const MainNavigation();
             } else {
               // Unknown role — sign out and go to role selection
               AuthService().signOut();
-              return const RoleSelectionScreen();
+              return const RoleSelection();
             }
           },
         );

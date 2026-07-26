@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'admin_home_screen.dart';
-import 'learner_list_screen.dart';
-import 'admin_dashboard_page1.dart';
+import 'home.dart';
+import 'learner_list.dart';
+import 'profile.dart';
 
-class InternshipListScreen extends StatelessWidget {
-  const InternshipListScreen({super.key});
+class InternshipList extends StatelessWidget {
+  const InternshipList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -184,20 +184,20 @@ class InternshipListScreen extends StatelessWidget {
           if (index == 0) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(builder: (context) => const AdminHomeScreen()),
+              MaterialPageRoute(builder: (context) => const Home()),
             );
           } else if (index == 2) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const LearnerListScreen(),
+                builder: (context) => const LearnerList(),
               ),
             );
           } else if (index == 3) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const AdminDashboardPage1(),
+                builder: (context) => const Profile(),
               ),
             );
           }
