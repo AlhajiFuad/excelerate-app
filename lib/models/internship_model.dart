@@ -37,11 +37,11 @@ class Internship {
       description: json['description'],
       scholarship: json['scholarship'],
       duration: json['duration'],
-      skills: List<String>.from(json['skills']),
+      skills: List<String>.from(json['skills'] ?? []),
       supportedBy: json['supportedBy'],
       rewards: json['rewards'],
-      applicationDeadline: DateTime.parse(json['applicationDeadline']),
-      startDate: DateTime.parse(json['startDate']),
+      applicationDeadline: DateTime.tryParse(json['applicationDeadline'] ?? '') ?? DateTime.now(),
+      startDate: DateTime.tryParse(json['startDate'] ?? '') ?? DateTime.now(),
     );
   }
 

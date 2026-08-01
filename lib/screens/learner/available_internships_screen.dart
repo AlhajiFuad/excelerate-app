@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '/models/internship_model.dart';
-import '/services/internship_loader.dart';
+import '/services/internship_service.dart';
 import '/theme/app_colors.dart';
 import '/widgets/admin_page_header.dart';
 import '/widgets/internship_card.dart';
@@ -16,8 +16,8 @@ class AvailableInternshipsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: FutureBuilder<List<Internship>>(
-          future: loadDummyInternships(),
+        child: StreamBuilder<List<Internship>>(
+          stream: InternshipService().streamInternships(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
