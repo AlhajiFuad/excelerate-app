@@ -16,12 +16,23 @@ import '/widgets/stat_card.dart';
 
 /// Learner Home screen — UI only.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.onExploreInternshipsTap});
+  const HomeScreen({
+    super.key,
+    this.onExploreInternshipsTap,
+    this.onProfileTap,
+  });
 
   final VoidCallback? onExploreInternshipsTap;
+  final VoidCallback? onProfileTap;
+
   void _handleQuickLinkTap(BuildContext context, String label) {
     if (label == 'Explore internships section') {
       onExploreInternshipsTap?.call();
+      return;
+    }
+
+    if (label == 'Profile section') {
+      onProfileTap?.call();
       return;
     }
 
@@ -42,11 +53,7 @@ class HomeScreen extends StatelessWidget {
             AdminPageHeader(
               title: 'Excelerate',
               subtitle: 'Home',
-              onAvatarTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Profile — UI placeholder')),
-                );
-              },
+              onAvatarTap: () => onProfileTap?.call(),
             ),
 
             const SizedBox(height: 22),
