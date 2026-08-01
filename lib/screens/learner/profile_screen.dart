@@ -1,181 +1,252 @@
 import 'package:flutter/material.dart';
+
 import 'package:excelerate/services/auth_service.dart';
 import 'package:excelerate/screens/role_selection.dart';
 
-const Color excelOrange = Color(0xFFF7941D);
-const Color ratePink = Color(0xFFEC1E79);
-const Color navyBlue = Color(0xFF0D1B3E);
-
+/// Learner Profile screen.
+///
+/// Matches the "Dashboard page 1" wireframe: avatar, a stack of
+/// read-only field rows, and action buttons. Uses hardcoded
+/// placeholder data for now — logout is fully wired to AuthService.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  Widget _buildField(String label, String placeholder) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 90,
-            child: Text(
-              label,
-              style: const TextStyle(fontWeight: FontWeight.w500),
-            ),
-          ),
-          Expanded(
-            child: TextField(
-              enabled: false,
-              decoration: InputDecoration(
-                hintText: placeholder,
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none,
-                ),
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+  // Placeholder user data — replace with real data later.
+  static const String _name = '';
+  static const String _email = '';
+  static const String _phone = '';
+  static const String _gender = '';
+  static const String _country = '';
+  static const String _location = '';
+  static const String _languages = '';
+
+  void _handleChangeDetailsTap(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Change Details — UI placeholder')),
     );
   }
 
-  void _logout(BuildContext context) async {
-    final confirm = await showDialog<bool>(
+  void _handleChangePasswordTap(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Change Password — UI placeholder')),
+    );
+  }
+
+  Future<void> _handleLogoutTap(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Log Out'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        title: const Text('Log out'),
         content: const Text('Are you sure you want to log out?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: const Text('Cancel'),
           ),
-          ElevatedButton(
+          TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('Log Out'),
+            child: const Text('Log out', style: TextStyle(color: Colors.deepOrange)),
           ),
         ],
       ),
     );
 
-    if (confirm == true) {
-      await AuthService().signOut();
-      if (context.mounted) {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => const RoleSelection()),
-              (route) => false,
-        );
-      }
-    }
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+
+    await AuthService().signOut();
+
+    if (!context.mounted) return;
+
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const RoleSelection()),
+      (route) => false,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F1F8),
+      backgroundColor: Colors.grey.shade50,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
           children: [
-            // Header
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [excelOrange, ratePink],
-                ),
-                borderRadius: BorderRadius.circular(14),
+            const Text(
+              'Excelerate',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const Text(
+              'Profile',
+              style: TextStyle(fontSize: 14, color: Colors.grey),
+            ),
+
+            const SizedBox(height: 24),
+
+            Center(
+              child: _AvatarPlaceholder(
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Change photo — UI placeholder')),
+                  );
+                },
               ),
-              child: const Row(
+            ),
+
+            const SizedBox(height: 32),
+
+            const _ProfileFieldRow(label: 'Name', value: _name),
+            const SizedBox(height: 14),
+            const _ProfileFieldRow(label: 'Email', value: _email),
+            const SizedBox(height: 14),
+            const _ProfileFieldRow(label: 'Phone', value: _phone),
+            const SizedBox(height: 14),
+            const _ProfileFieldRow(label: 'Gender', value: _gender),
+            const SizedBox(height: 14),
+            const _ProfileFieldRow(label: 'Country', value: _country),
+            const SizedBox(height: 14),
+            const _ProfileFieldRow(label: 'Location', value: _location),
+            const SizedBox(height: 14),
+            const _ProfileFieldRow(label: 'Languages', value: _languages),
+
+            const SizedBox(height: 40),
+
+            Center(
+              child: Column(
                 children: [
-                  Icon(Icons.person_pin, color: Colors.white),
-                  SizedBox(width: 12),
-                  Text(
-                    'My Profile',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  _ProfileActionButton(
+                    label: 'Change Details',
+                    onTap: () => _handleChangeDetailsTap(context),
+                  ),
+                  const SizedBox(height: 14),
+                  _ProfileActionButton(
+                    label: 'Change Password',
+                    onTap: () => _handleChangePasswordTap(context),
+                  ),
+                  const SizedBox(height: 14),
+                  _ProfileActionButton(
+                    label: 'Log out',
+                    onTap: () => _handleLogoutTap(context),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-
-            // Avatar
-            Center(
-              child: Container(
-                width: 100,
-                height: 100,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    colors: [excelOrange, ratePink],
-                  ),
-                ),
-                child: const Icon(Icons.person, size: 55, color: Colors.white),
-              ),
-            ),
-            const SizedBox(height: 32),
-
-            // Fields
-            _buildField('Name', ''),
-            _buildField('Email', ''),
-            _buildField('Phone', ''),
-            _buildField('Gender', ''),
-            _buildField('Country', ''),
-            _buildField('Location', ''),
-            _buildField('Languages', ''),
-            const SizedBox(height: 16),
-
-            // Change Details
-            ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: navyBlue,
-                foregroundColor: Colors.white,
-                minimumSize: const Size(double.infinity, 48),
-              ),
-              child: const Text('Change Details'),
-            ),
-            const SizedBox(height: 12),
-
-            // Change Password
-            ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: excelOrange,
-                foregroundColor: Colors.white,
-                minimumSize: const Size(double.infinity, 48),
-              ),
-              child: const Text('Change Password'),
-            ),
-            const SizedBox(height: 12),
-
-            // Log Out
-            ElevatedButton.icon(
-              onPressed: () => _logout(context),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
-                minimumSize: const Size(double.infinity, 48),
-              ),
-              icon: const Icon(Icons.logout),
-              label: const Text('Log Out'),
-            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Large circular avatar placeholder, matching the "(Pic)" wireframe circle.
+class _AvatarPlaceholder extends StatelessWidget {
+  const _AvatarPlaceholder({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 110,
+        height: 110,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.grey.shade300,
+        ),
+        alignment: Alignment.center,
+        child: Icon(
+          Icons.camera_alt_outlined,
+          size: 30,
+          color: Colors.grey.shade600,
+        ),
+      ),
+    );
+  }
+}
+
+/// Label + read-only rounded field box, matching each wireframe row.
+class _ProfileFieldRow extends StatelessWidget {
+  const _ProfileFieldRow({
+    required this.label,
+    required this.value,
+  });
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final displayValue = value.trim().isEmpty ? 'Not set' : value;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 84,
+          child: Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Container(
+            height: 42,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            alignment: Alignment.centerLeft,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade200,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              displayValue,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 14,
+                color: value.trim().isEmpty ? Colors.grey.shade600 : Colors.black87,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// "Change Details" / "Change Password" style button from the wireframe —
+/// compact, centered, grey — rather than a full-width primary button.
+class _ProfileActionButton extends StatelessWidget {
+  const _ProfileActionButton({
+    required this.label,
+    required this.onTap,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 220,
+      height: 46,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.grey.shade300,
+          elevation: 0,
+          foregroundColor: Colors.black87,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
         ),
       ),
     );
