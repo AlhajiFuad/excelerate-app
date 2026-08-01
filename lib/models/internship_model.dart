@@ -1,5 +1,5 @@
-
 class Internship {
+  final String? id;
   final String title;
   final String role;
   final String description;
@@ -16,6 +16,7 @@ class Internship {
   final DateTime startDate;
 
   const Internship({
+    this.id,
     required this.title,
     required this.role,
     required this.description,
@@ -28,8 +29,9 @@ class Internship {
     required this.startDate,
   });
 
-  factory Internship.fromJson(Map<String, dynamic> json) {
+  factory Internship.fromJson(Map<String, dynamic> json, {String? id}) {
     return Internship(
+      id: id,
       title: json['title'],
       role: json['role'],
       description: json['description'],
