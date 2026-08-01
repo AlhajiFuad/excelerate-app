@@ -144,16 +144,12 @@ class LearnerList extends StatelessWidget {
           } else if (index == 1) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                builder: (context) => const InternshipList(),
-              ),
+              MaterialPageRoute(builder: (context) => const InternshipList()),
             );
           } else if (index == 3) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                builder: (context) => const Profile(),
-              ),
+              MaterialPageRoute(builder: (context) => const Profile()),
             );
           }
         },

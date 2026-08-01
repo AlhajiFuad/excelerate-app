@@ -6,13 +6,10 @@ import 'firebase_options.dart';
 import 'screens/role_selection.dart';
 import 'screens/learner/main_navigation.dart';
 import 'screens/admin/home.dart';
->>>>>>> main
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -25,9 +22,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Excelerate',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFF7941D),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFF7941D)),
         useMaterial3: true,
       ),
       home: const AuthWrapper(),
@@ -43,14 +38,11 @@ class AuthWrapper extends StatelessWidget {
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
-
         // Still loading
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             body: Center(
-              child: CircularProgressIndicator(
-                color: Color(0xFFF7941D),
-              ),
+              child: CircularProgressIndicator(color: Color(0xFFF7941D)),
             ),
           );
         }
@@ -64,14 +56,11 @@ class AuthWrapper extends StatelessWidget {
         return FutureBuilder<String?>(
           future: AuthService().getUserRole(),
           builder: (context, roleSnapshot) {
-
             // Still checking role
             if (roleSnapshot.connectionState == ConnectionState.waiting) {
               return const Scaffold(
                 body: Center(
-                  child: CircularProgressIndicator(
-                    color: Color(0xFFF7941D),
-                  ),
+                  child: CircularProgressIndicator(color: Color(0xFFF7941D)),
                 ),
               );
             }
