@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-import 'admin_home_screen.dart';
-import 'internship_list_screen.dart';
-import 'learner_list_screen.dart';
-import 'admin_dashboard_page1.dart';
 
-class AdminDashboardPage2 extends StatelessWidget {
-  const AdminDashboardPage2({super.key});
+import 'package:excelerate/screens/admin/home.dart';
+import 'package:excelerate/screens/admin/internship_list.dart';
+import 'learner_list.dart';
+import 'package:excelerate/screens/admin/profile.dart';
+
+class Dashboard extends StatelessWidget {
+  const Dashboard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -152,21 +153,21 @@ class AdminDashboardPage2 extends StatelessWidget {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const InternshipListScreen(),
+                builder: (context) => const InternshipList(),
               ),
             );
           } else if (index == 2) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const LearnerListScreen(),
+                builder: (context) => const LearnerList(),
               ),
             );
           } else if (index == 3) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (context) => const AdminDashboardPage1(),
+                builder: (context) => const Profile(),
               ),
             );
           }

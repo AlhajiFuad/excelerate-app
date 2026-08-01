@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'admin_dashboard_page1.dart';
-import 'internship_list_screen.dart';
-import 'learner_list_screen.dart';
-import 'program_list_screen.dart';
-import 'admin_feedback_list_screen.dart';
+import 'profile.dart';
+import 'internship_list.dart';
+import 'learner_list.dart';
+import 'program_list.dart';
+import 'feedback_list.dart';
 
 const Color navyBlue = Color(0xFF0D1B3E);
 const Color excelOrange = Color(0xFFF7941D);
@@ -11,8 +11,8 @@ const Color ratePink = Color(0xFFEC1E79);
 const Color skyBlue = Color(0xFF2196F3);
 const Color adminPurple = Color(0xFF6A3DB8);
 
-class AdminHomeScreen extends StatelessWidget {
-  const AdminHomeScreen({super.key});
+class Home extends StatelessWidget {
+  const Home({super.key});
 
   Widget _statCard(String label, String value, List<Color> gradient) {
     return Expanded(
@@ -57,7 +57,6 @@ class AdminHomeScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            // Gradient Admin Home banner
             Container(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               decoration: BoxDecoration(
@@ -84,8 +83,6 @@ class AdminHomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-
-            // Stat cards row
             Row(
               children: [
                 _statCard('Total Users', '1,250', [
@@ -101,8 +98,6 @@ class AdminHomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-
-            // Upcoming Sessions + Recommended Opportunities
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -272,8 +267,6 @@ class AdminHomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-
-            // Existing quick sections
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -312,9 +305,7 @@ class AdminHomeScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const AdminDashboardPage1(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const Profile()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -330,7 +321,7 @@ class AdminHomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const InternshipListScreen(),
+                    builder: (context) => const InternshipList(),
                   ),
                 );
               },
@@ -346,9 +337,7 @@ class AdminHomeScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const LearnerListScreen(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const LearnerList()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -363,9 +352,7 @@ class AdminHomeScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProgramListScreen(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const ProgramList()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -380,9 +367,7 @@ class AdminHomeScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const AdminFeedbackListScreen(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const FeedbackList()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -402,23 +387,17 @@ class AdminHomeScreen extends StatelessWidget {
           if (index == 1) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                builder: (context) => const InternshipListScreen(),
-              ),
+              MaterialPageRoute(builder: (context) => const InternshipList()),
             );
           } else if (index == 2) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                builder: (context) => const LearnerListScreen(),
-              ),
+              MaterialPageRoute(builder: (context) => const LearnerList()),
             );
           } else if (index == 3) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                builder: (context) => const AdminDashboardPage1(),
-              ),
+              MaterialPageRoute(builder: (context) => const Profile()),
             );
           }
         },

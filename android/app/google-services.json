@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "362613288081",
+    "project_id": "excelerate-f5f0f",
+    "storage_bucket": "excelerate-f5f0f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:362613288081:android:fecf02c795026e7f192330",
+        "android_client_info": {
+          "package_name": "com.example.excelerate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCngHfnspPlAnnko4hr9m16C_GBpx9TtgM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

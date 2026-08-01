@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'login.dart';
 import 'admin_login.dart';
 
-class RoleSelectionScreen extends StatelessWidget {
-  const RoleSelectionScreen({super.key});
+class RoleSelection extends StatelessWidget {
+  const RoleSelection({super.key});
 
   @override
   Widget build(BuildContext context) {

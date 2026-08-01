@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'admin_home_screen.dart';
-import 'internship_list_screen.dart';
-import 'learner_list_screen.dart';
-import 'role_selection_screen.dart';
+import 'package:excelerate/services/auth_service.dart';
+import 'package:excelerate/screens/role_selection.dart';
 
-class AdminDashboardPage1 extends StatelessWidget {
-  const AdminDashboardPage1({super.key});
+const Color excelOrange = Color(0xFFF7941D);
+const Color ratePink = Color(0xFFEC1E79);
+const Color navyBlue = Color(0xFF0D1B3E);
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
 
   Widget _buildField(String label, String placeholder) {
     return Padding(
@@ -43,36 +45,39 @@ class AdminDashboardPage1 extends StatelessWidget {
     );
   }
 
-  void _confirmLogout(BuildContext context) {
-    showDialog(
+  void _logout(BuildContext context) async {
+    final confirm = await showDialog<bool>(
       context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Log Out'),
-          content: const Text('Are you sure you want to log out?'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('Cancel'),
+      builder: (context) => AlertDialog(
+        title: const Text('Log Out'),
+        content: const Text('Are you sure you want to log out?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
             ),
-            TextButton(
-              onPressed: () {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const RoleSelectionScreen(),
-                  ),
-                  (route) => false,
-                );
-              },
-              child: const Text('Log Out'),
-            ),
-          ],
-        );
-      },
+            child: const Text('Log Out'),
+          ),
+        ],
+      ),
     );
+
+    if (confirm == true) {
+      await AuthService().signOut();
+      if (context.mounted) {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => const RoleSelection()),
+              (route) => false,
+        );
+      }
+    }
   }
 
   @override
@@ -83,10 +88,13 @@ class AdminDashboardPage1 extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            // Header
             Container(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [adminPurple, ratePink]),
+                gradient: const LinearGradient(
+                  colors: [excelOrange, ratePink],
+                ),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: const Row(
@@ -94,7 +102,7 @@ class AdminDashboardPage1 extends StatelessWidget {
                   Icon(Icons.person_pin, color: Colors.white),
                   SizedBox(width: 12),
                   Text(
-                    'Admin Profile',
+                    'My Profile',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -105,18 +113,24 @@ class AdminDashboardPage1 extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
+
+            // Avatar
             Center(
               child: Container(
                 width: 100,
                 height: 100,
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: LinearGradient(colors: [adminPurple, skyBlue]),
+                  gradient: LinearGradient(
+                    colors: [excelOrange, ratePink],
+                  ),
                 ),
                 child: const Icon(Icons.person, size: 55, color: Colors.white),
               ),
             ),
             const SizedBox(height: 32),
+
+            // Fields
             _buildField('Name', ''),
             _buildField('Email', ''),
             _buildField('Phone', ''),
@@ -125,6 +139,8 @@ class AdminDashboardPage1 extends StatelessWidget {
             _buildField('Location', ''),
             _buildField('Languages', ''),
             const SizedBox(height: 16),
+
+            // Change Details
             ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
@@ -135,6 +151,8 @@ class AdminDashboardPage1 extends StatelessWidget {
               child: const Text('Change Details'),
             ),
             const SizedBox(height: 12),
+
+            // Change Password
             ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
@@ -145,54 +163,20 @@ class AdminDashboardPage1 extends StatelessWidget {
               child: const Text('Change Password'),
             ),
             const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () => _confirmLogout(context),
+
+            // Log Out
+            ElevatedButton.icon(
+              onPressed: () => _logout(context),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red,
                 foregroundColor: Colors.white,
                 minimumSize: const Size(double.infinity, 48),
               ),
-              child: const Text('Log Out'),
+              icon: const Icon(Icons.logout),
+              label: const Text('Log Out'),
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: 3,
-        onTap: (index) {
-          if (index == 0) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const AdminHomeScreen()),
-            );
-          } else if (index == 1) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const InternshipListScreen(),
-              ),
-            );
-          } else if (index == 2) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const LearnerListScreen(),
-              ),
-            );
-          }
-        },
-        selectedItemColor: excelOrange,
-        unselectedItemColor: Colors.grey,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book),
-            label: 'Internships',
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.work), label: 'Learners'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
       ),
     );
   }
