@@ -6,10 +6,11 @@
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart)](https://dart.dev)
+[![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
 [![Status](https://img.shields.io/badge/Status-In%20Development-orange)]()
 [![Team](https://img.shields.io/badge/Team-SLU%200607%20MAD%20Team%204-blue)]()
 
-Internships · Masterclasses · Global Competitions · Workshops · Seminars  
+Internships · Masterclasses · Global Competitions · Workshops · Seminars
 **Now built for the phone, not a desktop browser tab.**
 
 [🌐 Visit Excelerate](https://4excelerate.org)
@@ -20,12 +21,11 @@ Internships · Masterclasses · Global Competitions · Workshops · Seminars
 
 ## 🌍 Vision
 
-Excelerate serves learners, but the majority of them reach the
-internet primarily through a smartphone, not a laptop. This app exists to close that
-gap: it brings the full Excelerate experience — discovering opportunities, applying,
-completing team-based program work, and staying on top of deadlines — natively onto
-iOS and Android, with the two things a web tab can't give you: push notifications and
-offline access.
+Most Excelerate learners reach the internet primarily through a smartphone, not a
+laptop. This app closes that gap — bringing the full Excelerate experience
+(discovering opportunities, applying, completing team-based program work, and staying
+on top of deadlines) natively onto iOS and Android, with two things a web tab can't
+give you: push notifications and offline access.
 
 ---
 
@@ -33,10 +33,10 @@ offline access.
 
 - 📱 Give learners a mobile-first way to discover, apply to, and complete Excelerate
   opportunities (internships, workshops, competitions, courses) from anywhere.
-- 🚀 Replace the slow, unoptimized mobile-browser experience with a native, purpose-built
-  interface.
-- 🔔 Close the communication gap with real push notifications for deadlines, application
-  updates, and announcements.
+- 🚀 Replace the slow, unoptimized mobile-browser experience with a native,
+  purpose-built interface.
+- 🔔 Close the communication gap with real push notifications for deadlines,
+  application updates, and announcements.
 - 📥 Support offline access to cached schedules, saved resources, and downloaded
   materials.
 - 🛠️ Give admins a lightweight mobile console to publish opportunities, review
@@ -52,6 +52,22 @@ offline access.
 |-------|------------|
 | Framework | Flutter (iOS + Android from a single codebase) |
 | Language | Dart |
+| State Management | `setState` (built-in) — no external package yet |
+| Backend | Firebase |
+| Auth | Firebase Authentication |
+
+> State management currently relies on Flutter's built-in `setState`. As the app
+> grows past the current screen count, consider migrating to Provider or Riverpod to
+> keep state predictable across the program workspace, chat, and notifications flows.
+
+---
+
+## ✅ Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.x
+- Dart 3.x (bundled with Flutter)
+- Android Studio (for Android builds/emulator) or Xcode (for iOS builds/simulator, macOS only)
+- A Firebase project with Android/iOS apps registered (see Environment Setup below)
 
 ---
 
@@ -100,7 +116,7 @@ excelerate_app/
 ```
 
 > **Note on platform folders:** `android/`, `ios/`, and `web/` are committed as
-> lightweight placeholders so the repository stays focused on the Dart source. Run
+> lightweight placeholders so the repository stays focused on Dart source. Run
 > `flutter create .` from the project root (with the Flutter SDK installed) to
 > generate the full native platform projects around the existing `lib/` code.
 
@@ -119,22 +135,22 @@ Splash
         ↓
    [ Home ]─────────────────────────────────────────────────┐
      │  (bottom nav: Home · Explore · Schedule · Profile)   │
-     │                                                      │
-     ├─ Home ── Notifications                               │
-     │                                                      │
-     ├─ Explore (Opportunity Listing)                       │
-     │     └─→ Opportunity Details ("Know more")            │
-     │            └─→ Apply / Application                   │
-     │                   └─→ My Applications                │
-     │                          └─→ Program Workspace       │
-     │                                 ├─→ Team & Chat      │
-     │                                 └─→ Feedback / Survey│
-     │                                                      │
-     ├─ Schedule (Calendar)                                 │
-     │                                                      │
-     └─ Profile                                             │
-           ├─→ Badges & Certificates                        │
-           └─→ Settings / Account                           │
+     │                                                       │
+     ├─ Home ── Notifications                                │
+     │                                                       │
+     ├─ Explore (Opportunity Listing)                        │
+     │     └─→ Opportunity Details ("Know more")             │
+     │            └─→ Apply / Application                    │
+     │                   └─→ My Applications                 │
+     │                          └─→ Program Workspace         │
+     │                                 ├─→ Team & Chat        │
+     │                                 └─→ Feedback / Survey  │
+     │                                                       │
+     ├─ Schedule (Calendar)                                  │
+     │                                                       │
+     └─ Profile                                              │
+           ├─→ Badges & Certificates                         │
+           └─→ Settings / Account                            │
 ```
 
 **Screen list** (see `lib/routes.dart` for the corresponding named routes):
@@ -160,9 +176,34 @@ Splash
 
 ---
 
+## 📌 Screen Progress
+
+> Track implementation status here as screens move from wireframe to working UI to
+> Firebase-connected.
+
+- [ ] Splash / Onboarding
+- [ ] Login
+- [ ] Forgot Password
+- [ ] Sign Up
+- [ ] Home Dashboard
+- [ ] Opportunity Listing
+- [ ] Opportunity Details
+- [ ] Apply / Application
+- [ ] My Applications
+- [ ] Program Workspace
+- [ ] Team & Chat
+- [ ] Calendar / Schedule
+- [ ] Badges & Certificates
+- [ ] Feedback / Survey
+- [ ] Notifications
+- [ ] Profile
+
+---
+
 ## 📸 Screenshots
 
-> Screenshots below show the current low-fidelity wireframe designs. These will be replaced with real app screenshots as screens are implemented.
+> Screenshots below show the current low-fidelity wireframe designs. These will be
+> replaced with real app screenshots as screens are implemented.
 
 ### 🎓 Learner Screens
 
@@ -174,7 +215,7 @@ Splash
 
 | Home | Program | Program Details |
 |------|---------|-----------------|
-| <img src="assets/screenshots/learner_dashboard.png" width="200"/> | <img src="assets/screenshots/program.png" width="200"/> | <img src="assets/screenshots/program_details.png" width="200"/> |
+| <img src="assets/screenshots/learner_dashboard.png" width="200"/> | <img src="assets/screenshots/programs.png" width="200"/> | <img src="assets/screenshots/program_details.png" width="200"/> |
 
 </div>
 
@@ -198,11 +239,9 @@ Splash
 
 > A short walkthrough of the Excelerate Mobile App in action.
 
-<div align="center">
+Video tags don't render on GitHub — click below to watch instead:
 
-<video src="assets/demo/demo.mov" controls width="600"></video>
-
-</div>
+[▶️ Watch the demo](assets/demo/demo.mov)
 
 ---
 
@@ -210,17 +249,59 @@ Splash
 
 ```bash
 # 1. Install the Flutter SDK: https://docs.flutter.dev/get-started/install
-# 2. Clone this repo, then:
-flutter create .        # generates the native android/, ios/, web/ folders
+# 2. Clone this repo
+git clone https://github.com/alhajifuad/excelerate-app.git
+cd excelerate-app
+
+# 3. Generate native platform projects
+flutter create .
+
+# 4. Install dependencies
 flutter pub get
+
+# 5. Complete Firebase setup (see below) before running
+
+# 6. Run the app
 flutter run
 ```
 
 ---
 
+## 🔥 Environment Setup (Firebase)
+
+This app uses Firebase for authentication and backend services. Platform config
+files are **not committed** to the repo and must be added locally:
+
+1. Create/access the shared Firebase project (ask a team lead for access if you don't have it).
+2. Register an Android app and download `google-services.json` → place it in `android/app/`.
+3. Register an iOS app and download `GoogleService-Info.plist` → place it in `ios/Runner/`.
+4. If using FlutterFire CLI instead:
+   ```bash
+   dart pub global activate flutterfire_cli
+   flutterfire configure
+   ```
+   This generates `lib/firebase_options.dart` automatically.
+5. Never commit `google-services.json`, `GoogleService-Info.plist`, or
+   `firebase_options.dart` if the Firebase project contains real user data — confirm
+   with the team whether these are meant to be gitignored or shared internally.
+
+---
+
+## 🧪 Testing
+
+```bash
+flutter test
+```
+
+Widget tests live in `test/`. When adding a new screen, include at minimum a smoke
+test confirming the screen builds without error; add interaction tests for anything
+with form validation or navigation logic.
+
+---
+
 ## 👤 Author
 
-**Fuad Haruna** — Mobile App Engineering Intern, Excelerate  
+**Fuad Haruna** — Mobile App Engineering Intern, Excelerate
 alhajifuad074@gmail.com · [GitHub](https://github.com/alhajifuad)
 
 ---
@@ -234,13 +315,14 @@ alhajifuad074@gmail.com · [GitHub](https://github.com/alhajifuad)
 | Samantha Emmanuel | Mobile App Engineering Intern | [@Samantha292](https://github.com/samantha292) |
 | Daniyal Sohail | Mobile App Engineering Intern | [@Danso-123](https://github.com/danso-123) |
 | Nanda Angelika | Mobile App Engineering Intern | [@NandaAngelika](https://github.com/NandaAngelika) |
-| Silah Tarbai | Mobile App Engineering Intern | |
+| Silah Tarbai | Mobile App Engineering Intern | — |
 
 ---
 
 ## 🤝 Contributing
 
-This project is developed collaboratively as part of the Excelerate Mobile App Engineering internship.
+This project is developed collaboratively as part of the Excelerate Mobile App
+Engineering internship.
 
 ### Branching strategy
 
@@ -248,44 +330,68 @@ This project is developed collaboratively as part of the Excelerate Mobile App E
 - `dev` — active development branch; all features merge here first
 - `feature/screen-name` — one branch per screen or feature (e.g. `feature/login-screen`, `feature/home-dashboard`)
 
+> ⚠️ **As of now, `dev` doesn't exist on the remote yet.** Until it's created, branch
+> from `main` instead:
+> ```bash
+> git checkout main
+> git pull origin main
+> git checkout -b feature/your-screen-name
+> ```
+> Once `dev` is created, delete this note and use the workflow below as written.
+
 ### Workflow
 
 1. Clone the repository
-```bash
+   ```bash
    git clone https://github.com/alhajifuad/excelerate-app.git
-```
+   ```
 2. Create your feature branch from `dev`
-```bash
+   ```bash
    git checkout dev
+   git pull origin dev
    git checkout -b feature/your-screen-name
-```
+   ```
 3. Make your changes and commit with a clear message
-```bash
+   ```bash
    git add .
    git commit -m "feat: implement login screen UI"
-```
+   ```
 4. Push your branch
-```bash
+   ```bash
    git push origin feature/your-screen-name
-```
+   ```
 5. Open a Pull Request into `dev` — do not push directly to `main`
 
 ### Commit message format
 
 Use this format to keep the commit history clean and readable:
 
-- `feat:` — new screen or feature
-- `fix:` — bug fix
-- `style:` — UI or formatting changes
-- `refactor:` — code restructure without changing behavior
-- `docs:` — README or documentation updates
+| Prefix | Use for |
+|--------|---------|
+| `feat:` | New screen or feature |
+| `fix:` | Bug fix |
+| `style:` | UI or formatting changes |
+| `refactor:` | Code restructure without changing behavior |
+| `docs:` | README or documentation updates |
+| `test:` | Adding or updating tests |
+| `chore:` | Tooling, dependencies, config changes |
 
 **Example:** `feat: add opportunity listing screen with search and filter`
 
 ---
 
+## 📄 License
+
+This is a private/internal project developed for the Excelerate Mobile App
+Engineering internship program. No public license is granted; all rights reserved by
+the team and Excelerate unless otherwise agreed.
+
+---
+
 ## 📌 Status
 
-> 🟡 **In Development** — Initial project scaffold complete: folder structure, routing,
-> data models, and placeholder screens for every screen in the product wireframes.
-> Screens will be implemented one at a time against the approved low-fidelity designs.
+> 🟡 **In Development** — Initial project scaffold complete: folder structure,
+> routing, data models, and placeholder screens for every screen in the product
+> wireframes. Firebase is integrated for auth/backend. Screens will be implemented one
+> at a time against the approved low-fidelity designs — see Screen Progress above for
+> current status.
