@@ -13,19 +13,6 @@ class ProgramList extends StatefulWidget {
 
 class _ProgramListState extends State<ProgramList> {
   final ProgramService _programService = ProgramService();
-  late Future<List<Program>> _programsFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    _programsFuture = _programService.loadPrograms();
-  }
-
-  void _retry() {
-    setState(() {
-      _programsFuture = _programService.loadPrograms();
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,92 +31,92 @@ class _ProgramListState extends State<ProgramList> {
         title: const Text('Programs', style: TextStyle(color: Colors.white)),
         iconTheme: const IconThemeData(color: Colors.white),
       ),
-      body: FutureBuilder<List<Program>>(
-        future: _programsFuture,
+      body: StreamBuilder<List<Program>>(
+        stream: _programService.getPrograms(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
               child: CircularProgressIndicator(color: adminPurple),
             );
-          } else if (snapshot.hasError) {
+          }
+
+          if (snapshot.hasError) {
             return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, color: ratePink, size: 40),
-                  const SizedBox(height: 12),
-                  const Text('Unable to load programs. Please try again.'),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: _retry,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: adminPurple,
-                      foregroundColor: Colors.white,
-                    ),
-                    child: const Text('Retry'),
-                  ),
-                ],
+              child: Text(
+                'Error: ${snapshot.error}',
+                style: const TextStyle(color: Colors.red),
               ),
             );
-          } else {
-            final programs = snapshot.data!;
-            return ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: programs.length,
-              itemBuilder: (context, index) {
-                final program = programs[index];
-                final gradients = [
-                  [adminPurple, ratePink],
-                  [ratePink, excelOrange],
-                  [adminPurple, skyBlue],
-                ];
-                final gradient = gradients[index % gradients.length];
+          }
 
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 14),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: gradient,
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    title: Text(
-                      program.title,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    subtitle: Text(
-                      program.duration,
-                      style: const TextStyle(color: Colors.white70),
-                    ),
-                    trailing: const Icon(
-                      Icons.arrow_forward_ios,
-                      color: Colors.white,
-                      size: 16,
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              ProgramDetail(program: program),
-                        ),
-                      );
-                    },
-                  ),
-                );
-              },
+          final programs = snapshot.data ?? [];
+
+          if (programs.isEmpty) {
+            return const Center(
+              child: Text(
+                'No programs available.',
+                style: TextStyle(fontSize: 16),
+              ),
             );
           }
+
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: programs.length,
+            itemBuilder: (context, index) {
+              final program = programs[index];
+
+              final gradients = [
+                [adminPurple, ratePink],
+                [ratePink, excelOrange],
+                [adminPurple, skyBlue],
+              ];
+
+              final gradient = gradients[index % gradients.length];
+
+              return Container(
+                margin: const EdgeInsets.only(bottom: 14),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: gradient,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  title: Text(
+                    program.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  subtitle: Text(
+                    program.duration,
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios,
+                    color: Colors.white,
+                    size: 16,
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ProgramDetail(program: program),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
+          );
         },
       ),
     );

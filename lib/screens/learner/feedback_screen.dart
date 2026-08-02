@@ -1,18 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '/services/feedback_service.dart';
 import '/theme/app_colors.dart';
 import '/theme/app_text_styles.dart';
 import '/theme/app_theme.dart';
 import '/widgets/admin_page_header.dart';
 
-/// Feedback screen — collects a star rating, category, and message.
-///
-/// NOTE: There is no backend wired up yet. On submit, this screen simulates
-/// a network call with a 2-second delay, then shows a success confirmation
-/// and clears the form. Nothing is currently persisted or sent anywhere.
-///
-/// TODO(backend): Replace the delay in `_submitFeedback` with a real API
-/// call once a feedback endpoint exists, e.g.:
-///   await feedbackService.submit(rating: _rating, category: _category, message: _messageController.text);
+
 class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({super.key});
 
@@ -23,6 +18,7 @@ class FeedbackScreen extends StatefulWidget {
 class _FeedbackScreenState extends State<FeedbackScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _messageController = TextEditingController();
+  final FeedbackService _feedbackService = FeedbackService();
 
   int _rating = 0;
   String _category = 'General feedback';
@@ -54,25 +50,41 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
     setState(() => _isSubmitting = true);
 
-    // TODO(backend): swap this simulated delay for a real API call.
-    await Future.delayed(const Duration(seconds: 2));
+    try {
+      final user = FirebaseAuth.instance.currentUser;
 
-    if (!mounted) return;
+      await _feedbackService.submitFeedback(
+        name: user?.displayName ?? 'Anonymous',
+        email: user?.email ?? '',
+        comments: _messageController.text.trim(),
+        rating: _rating,
+        category: _category,
+      );
 
-    setState(() => _isSubmitting = false);
+      if (!mounted) return;
 
-    // Clear the form
-    _messageController.clear();
-    setState(() {
-      _rating = 0;
-      _category = 'General feedback';
-    });
+      _messageController.clear();
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Thanks for your feedback!'),
-      ),
-    );
+      setState(() {
+        _rating = 0;
+        _category = 'General feedback';
+        _isSubmitting = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Feedback submitted successfully.'),
+        ),
+      );
+    } catch (e) {
+      setState(() => _isSubmitting = false);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Failed to submit feedback.\n$e'),
+        ),
+      );
+    }
   }
 
   @override

@@ -1,17 +1,24 @@
-import 'dart:convert';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '/models/program.dart';
 
 class ProgramService {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  /// Stream all programs from Firestore
+  Stream<List<Program>> getPrograms() {
+    return _firestore.collection('programs').snapshots().map((snapshot) {
+      return snapshot.docs.map((doc) {
+        return Program.fromFirestore(doc);
+      }).toList();
+    });
+  }
+
+  /// Fetch once instead of streaming
   Future<List<Program>> loadPrograms() async {
-    // Simulate a small delay, like a real network request
-    await Future.delayed(const Duration(seconds: 2));
+    final snapshot = await _firestore.collection('programs').get();
 
-    final String jsonString = await rootBundle.loadString(
-      'assets/program.json',
-    );
-    final List rawData = json.decode(jsonString);
-
-    return rawData.map((item) => Program.fromJson(item)).toList();
+    return snapshot.docs.map((doc) {
+      return Program.fromFirestore(doc);
+    }).toList();
   }
 }
