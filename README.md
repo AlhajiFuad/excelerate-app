@@ -217,6 +217,10 @@ Splash
 |------|---------|-----------------|
 | <img src="assets/screenshots/learner_dashboard.png" width="200"/> | <img src="assets/screenshots/programs.png" width="200"/> | <img src="assets/screenshots/program_details.png" width="200"/> |
 
+| Learner Feedback | Learner Profile |
+|------------------|-----------------|
+| <img src="assets/screenshots/learner_feedback.png" width="200"/> | <img src="assets/screenshots/learner_profile.png" width="200"/> |
+
 </div>
 
 ### ⚙️ Admin Screens
@@ -227,9 +231,9 @@ Splash
 |-------|-----------------|--------------------|
 | <img src="assets/screenshots/admin_login.png" width="200"/> | <img src="assets/screenshots/admin_dashboard.png" width="200"/> | <img src="assets/screenshots/admin_programs.png" width="200"/> |
 
-| Intern Roster | Admin Profile |
-|---------------|---------------|
-| <img src="assets/screenshots/admin_learners.png" width="200"/> | <img src="assets/screenshots/admin_profile.png" width="200"/> |
+| Intern Roster | Admin Profile | Admin Learner Feedback |
+|---------------|---------------|------------------------|
+| <img src="assets/screenshots/admin_learners.png" width="200"/> | <img src="assets/screenshots/admin_profile.png" width="200"/> | <img src="assets/screenshots/admin_learner_feedback.jpeg" width="200"/> |
 
 </div>
 
